@@ -9,7 +9,7 @@
 * **Director de investigación:** Ing. Alejandro Castro[cite: 3].
 * **Autores:** Alejandro Castelblanco Arias, Andrés Camilo Rincón Alfonso, Diego Alejandro Viera Herrera y Jan Marco Muñoz Pineda[cite: 2].
 * **Fecha y versión:** 25 de mayo de 2026 (Versión Final 1.0)[cite: 1, 2].
-* **Dominio tecnológico:** Cómputo fragmentado, visión artificial en el dispositivo y redes locales entre pares[cite: 3, 4].
+* **Dominio tecnológico:** Cómputo fragmentado (*Split Computing*), visión por computador en el borde (*Edge Computing*) y redes inalámbricas locales descentralizadas[cite: 3, 4].
 
 ---
 
@@ -17,7 +17,7 @@
 
 El proyecto consiste en una aplicación móvil nativa para el sistema operativo Android orientada a permitir que un grupo de personas reúna, procese y organice colaborativamente las fotografías tomadas en un evento compartido (viajes, reuniones familiares, excursiones o actividades universitarias)[cite: 3, 5].
 
-En vez de subir colecciones pesadas a servidores externos en la nube —lo que acarrea un alto consumo de datos móviles y riesgos para la privacidad—, el sistema aprovecha las capacidades de cómputo de los propios celulares presentes en el lugar[cite: 3, 5]. Al conectarse a una red inalámbrica local (Wi-Fi), los dispositivos conforman una red entre pares[cite: 3, 6, 22]. El teléfono anfitrión divide el lote de imágenes en bloques y los delega a los teléfonos colaboradores disponibles[cite: 3, 9, 23]. Cada terminal ejecuta un modelo liviano de aprendizaje profundo para clasificar las imágenes por escenas y temáticas, permitiendo compilar automáticamente un álbum organizado y depurado sin enviar las fotos originales a internet[cite: 3, 6, 9].
+En vez de subir colecciones pesadas a servidores externos en la nube —lo que acarrea un alto consumo de datos móviles y riesgos para la privacidad—, el sistema aprovecha las capacidades de cómputo de los propios celulares presentes en el lugar[cite: 3, 5]. Al conectarse a una red inalámbrica local (Wi-Fi), los dispositivos conforman una red entre pares (*Peer-to-Peer* o P2P)[cite: 3, 6, 22]. El teléfono anfitrión divide el lote de imágenes en bloques y los delega a los teléfonos colaboradores disponibles[cite: 3, 9, 23]. Cada terminal ejecuta un modelo liviano de aprendizaje profundo para clasificar las imágenes por escenas y temáticas, permitiendo compilar automáticamente un álbum organizado y depurado sin enviar las fotos originales a internet[cite: 3, 6, 9].
 
 ---
 
@@ -65,11 +65,11 @@ El sistema opera bajo dos roles de trabajo complementarios[cite: 3, 6, 11]:
 
 El sistema implementa una arquitectura híbrida: el procesamiento masivo y la transmisión de imágenes ocurren dentro de la red inalámbrica local (WLAN), mientras que la autenticación de usuarios y el control de sesiones se gestionan mediante servicios en la nube a través de una pasarela segura[cite: 25, 26].
 
-<img width="1247" height="707" alt="Diagrama Arquitectura" src="https://github.com/user-attachments/assets/3faa1acc-6401-42a4-a5c4-db43ad9891c1" />
+![Diagrama Arquitectura](https://github.com/user-attachments/assets/3faa1acc-6401-42a4-a5c4-db43ad9891c1)
 
 ### Componentes de Despliegue Físico y Comunicación
 
-<img width="6657" height="2008" alt="Diagrama Despliegue V3" src="https://github.com/user-attachments/assets/e82b854c-c8b5-4fa5-9caf-d78c2e00058a" />
+![Diagrama Despliegue V3](https://github.com/user-attachments/assets/e82b854c-c8b5-4fa5-9caf-d78c2e00058a)
 
 * **Motor de Inferencia:** Emplea **MobileNetV3** optimizado para terminales móviles mediante **TensorFlow Lite**, aprovechando aceleración por procesadores gráficos (GPU) y unidades de procesamiento neuronal (NPU)[cite: 4, 7, 22, 25].
 * **Preprocesamiento:** Cada captura se ajusta obligatoriamente a $224\times224$ píxeles y se normaliza para coincidir con la matriz esperada por el modelo[cite: 9, 13, 25].
@@ -88,7 +88,7 @@ Abarca la creación, administración de participantes, configuración de colecci
 #### CU-B-01 — Crear álbum
 Describe el flujo en el que un usuario registrado define el nombre y descripción del álbum, inicializando la sesión colaborativa en el almacenamiento local y preparando la sala de invitación[cite: 16].
 
-<img width="3595" height="1406" alt="CU-B-01 — Crear álbum" src="https://github.com/user-attachments/assets/7f3a1103-7cf8-4eaa-9cd5-02c2b471ae89" />
+![CU-B-01 — Crear álbum](https://github.com/user-attachments/assets/7f3a1103-7cf8-4eaa-9cd5-02c2b471ae89)
 
 ---
 
@@ -98,12 +98,12 @@ Monitorea la visibilidad de los celulares participantes en la red local y gestio
 #### CU-C-01 — Descubrir y visualizar nodos disponibles del álbum
 El participante consulta la sección de red, donde el sistema sondea la red Wi-Fi mediante mDNS y lista los terminales activos junto con su modelo, potencia de señal y estado de disponibilidad[cite: 17].
 
-<img width="4828" height="1310" alt="CU-C-01 — Descubrir y visualizar nodos disponibles del álbum" src="https://github.com/user-attachments/assets/806710c5-a769-4383-9758-d88348d56ca8" />
+![CU-C-01 — Descubrir y visualizar nodos disponibles del álbum](https://github.com/user-attachments/assets/806710c5-a769-4383-9758-d88348d56ca8)
 
 #### CU-C-03 — Reasignar bloque cuando un nodo falla
 Si un nodo colaborador deja de emitir respuesta dentro del tiempo límite establecido, el orquestador declara el bloque incompleto y redirige las fotos pendientes a otro colaborador o las procesa localmente[cite: 20, 26].
 
-<img width="3374" height="1936" alt="CU-C-03 — Reasignar bloque cuando un nodo falla" src="https://github.com/user-attachments/assets/6e9bf2e1-3430-46d1-b48c-4eb10867a41b" />
+![CU-C-03 — Reasignar bloque cuando un nodo falla](https://github.com/user-attachments/assets/6e9bf2e1-3430-46d1-b48c-4eb10867a41b)
 
 ---
 
@@ -113,22 +113,22 @@ Núcleo del sistema encargado de cargar el material visual, segmentar las tareas
 #### CU-D-01 — Subir fotos a un álbum
 El integrante elige una o varias fotografías de su galería, valida que cumplan con los límites de tamaño permitidos y las encola para el proceso de análisis[cite: 18].
 
-<img width="2888" height="1804" alt="CU-D-01 — Subir fotos a un álbum" src="https://github.com/user-attachments/assets/84358439-581b-4f4e-b62b-cb45850578f0" />
+![CU-D-01 — Subir fotos a un álbum](https://github.com/user-attachments/assets/84358439-581b-4f4e-b62b-cb45850578f0)
 
 #### CU-D-02 — Distribuir bloques de fotos entre los nodos del grupo
 El nodo anfitrión determina el número de colaboradores activos, fragmenta las imágenes en paquetes proporcionados y envía las propuestas de asignación a cada teléfono mediante llamadas a procedimiento remoto[cite: 18].
 
-<img width="3151" height="1890" alt="CU-D-02 — Distribuir bloques de fotos entre los nodos del grupo" src="https://github.com/user-attachments/assets/59e01d23-0709-4e21-9cc5-8d78c9a8dc1c" />
+![CU-D-02 — Distribuir bloques de fotos entre los nodos del grupo](https://github.com/user-attachments/assets/59e01d23-0709-4e21-9cc5-8d78c9a8dc1c)
 
 #### CU-D-04 — Procesar bloque de fotos localmente
 El nodo colaborador carga el modelo MobileNetV3 en memoria, clasifica cada fotografía del bloque recibido, calcula la confianza estadística y retorna las etiquetas generadas al nodo anfitrión[cite: 19].
 
-<img width="2654" height="1952" alt="CU-D-04 — Procesar bloque de fotos localmente" src="https://github.com/user-attachments/assets/8be4ad5e-e6ea-48a8-9060-fc95ee84c419" />
+![CU-D-04 — Procesar bloque de fotos localmente](https://github.com/user-attachments/assets/8be4ad5e-e6ea-48a8-9060-fc95ee84c419)
 
 #### CU-D-06 — Consolidar resultados y notificar álbum listo
 El orquestador unifica las clasificaciones recibidas, agrupa las fotos en subálbumes temáticos, genera el resumen de la sesión y emite la notificación de finalización a todos los participantes[cite: 19].
 
-<img width="3679" height="1486" alt="CU-D-06 — Consolidar resultados y notificar álbum listo" src="https://github.com/user-attachments/assets/575a1e9c-70c9-4983-9ec2-304af15ff0c8" />
+![CU-D-06 — Consolidar resultados y notificar álbum listo](https://github.com/user-attachments/assets/575a1e9c-70c9-4983-9ec2-304af15ff0c8)
 
 ---
 
